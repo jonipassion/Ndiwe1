@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'core/config/supabase_config.dart';
 import 'core/theme/ndiwe_theme.dart';
 import 'features/shell/ndiwe_shell.dart';

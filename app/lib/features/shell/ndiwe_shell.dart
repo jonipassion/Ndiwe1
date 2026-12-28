@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../core/theme/ndiwe_theme.dart';
 import '../chats/chats_screen.dart';
 import '../discover/discover_screen.dart';
