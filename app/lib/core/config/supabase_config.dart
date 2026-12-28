@@ -11,7 +11,7 @@ class SupabaseConfig {
     if (!isConfigured) return;
     await Supabase.initialize(
       url: url,
-      anonKey: publishableKey,
+      publishableKey: publishableKey,
     );
   }
 }
