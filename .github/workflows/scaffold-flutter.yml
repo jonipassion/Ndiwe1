@@ -1,0 +1,32 @@
+name: Scaffold Flutter App (One-Time)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Generate Flutter app (Android + Web)
+        run: |
+          if [ -f "app/pubspec.yaml" ]; then
+            echo "app/ already exists, skipping."
+            exit 0
+          fi
+          flutter create --org zw.co.ndiwe --project-name ndiwe --platforms=android,web app
+
+      - name: Commit and push generated app/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app/
+          git diff --cached --quiet || (git commit -m "chore: scaffold flutter app (android + web)" && git push)
